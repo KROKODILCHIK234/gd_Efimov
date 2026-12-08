@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dlsmhh028275c"]
+
+[ext_resource type="AudioStream" uid="uid://dldx370200rcr" path="res://assets/sound/background_2.ogg" id="1_5slqn"]
+[ext_resource type="Script" uid="uid://bhrbtf0e3elf" path="res://scenes/world/random_forest.gd" id="1_kvuur"]
+[ext_resource type="TileSet" path="res://assets/tilesets/water_maze.tres" id="2_idvus"]
+[ext_resource type="TileSet" uid="uid://rj78o3u0x1xp" path="res://assets/tilesets/ground-tileset-autotiles.tres" id="4_kvuur"]
+[ext_resource type="Texture2D" uid="uid://dbtqvlmwufwxo" path="res://assets/objects/grass_biom.png" id="5_kvuur"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_soxfb"]
+texture = ExtResource("5_kvuur")
+0:0/size_in_atlas = Vector2i(1, 2)
+0:0/0 = 0
+0:0/0/y_sort_origin = 8
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, 4, 5, 4, 3, 6.5, 4, 11, -4, 10.5, -3, 6.5)
+1:0/size_in_atlas = Vector2i(2, 2)
+1:0/0 = 0
+1:0/0/y_sort_origin = 8
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 6, 6.5, 6.5, 3, 8, 4.5, 14.5, -4.5, 14, -3.5, 8)
+3:0/size_in_atlas = Vector2i(2, 2)
+3:0/0 = 0
+3:0/0/y_sort_origin = 8
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 6, 6.5, 6.5, 3, 8, 4.5, 14.5, -4.5, 14, -3.5, 8)
+
+[sub_resource type="TileSet" id="TileSet_3dq56"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_soxfb")
+
+[node name="RandomForest" type="Node2D" unique_id=1781025104]
+y_sort_enabled = true
+script = ExtResource("1_kvuur")
+size = Vector2i(100, 100)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=838346157]
+stream = ExtResource("1_5slqn")
+autoplay = true
+
+[node name="Water" type="TileMapLayer" parent="." unique_id=1439713540]
+tile_set = ExtResource("2_idvus")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=602979149]
+tile_set = ExtResource("4_kvuur")
+
+[node name="Decorations" type="TileMapLayer" parent="." unique_id=81324152]
+y_sort_enabled = true
+tile_set = SubResource("TileSet_3dq56")
+
+[node name="Creatures" type="Node2D" parent="." unique_id=1032783659]

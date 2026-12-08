@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dmlwtbdpu4lvk"]
+
+[ext_resource type="Script" uid="uid://c00upywi4etod" path="res://scenes/items/teleport.gd" id="1_3dq56"]
+[ext_resource type="Texture2D" uid="uid://i6pi1h2f7tet" path="res://assets/tilesets/Doors.png" id="1_ixurf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dq56"]
+atlas = ExtResource("1_ixurf")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdww1"]
+atlas = ExtResource("1_ixurf")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xu7rl"]
+atlas = ExtResource("1_ixurf")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxihx"]
+atlas = ExtResource("1_ixurf")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ah377"]
+atlas = ExtResource("1_ixurf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5k4jt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dq56")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdww1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xu7rl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxihx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ah377")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixurf"]
+size = Vector2(16, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ejr3x"]
+size = Vector2(24, 24)
+
+[node name="Teleport" type="Node2D" unique_id=1461815570]
+script = ExtResource("1_3dq56")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=531282441]
+sprite_frames = SubResource("SpriteFrames_5k4jt")
+animation = &"idle"
+
+[node name="Hint" type="Label" parent="." unique_id=1200451737]
+visible = false
+offset_left = -37.0
+offset_top = -27.0
+offset_right = 37.0
+offset_bottom = -13.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "E — перейти"
+horizontal_alignment = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1534907920]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1884965166]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_ixurf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2130497833]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1506213862]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_ejr3x")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
