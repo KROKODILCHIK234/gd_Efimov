@@ -42,6 +42,7 @@ func _ready() -> void:
 		map = MapGen._random(size)
 		MapGen._decorate(map, 0.1)
 	_render(map)
+	_add_map_boundary()
 	if random_type == RandomType.Kruskal:
 		_add_exit()
 	
@@ -59,6 +60,38 @@ func _render(map: Array[Array]):
 				ground_cells.append(pos)
 			if map[y][x] == 2: decorations.set_cell(pos, 0, trees.pick_random())
 	ground.set_cells_terrain_connect(ground_cells, 0, 0)
+
+func _add_map_boundary() -> void:
+	var tile_size := Vector2(ground.tile_set.tile_size)
+	var half_tile := tile_size * 0.5
+	var first_center := ground.map_to_local(Vector2i.ZERO)
+	var last_cell := Vector2i(size.x - 1, size.y - 1)
+	var last_center := ground.map_to_local(last_cell)
+	var left := first_center.x - half_tile.x
+	var top := first_center.y - half_tile.y
+	var right := last_center.x + half_tile.x
+	var bottom := last_center.y + half_tile.y
+	var center_x := (left + right) * 0.5
+	var center_y := (top + bottom) * 0.5
+	var thickness := minf(tile_size.x, tile_size.y)
+	var boundary := StaticBody2D.new()
+	boundary.name = "InvisibleMapBoundary"
+	boundary.collision_layer = 1
+	boundary.collision_mask = 0
+	_add_boundary_rect(boundary, Vector2(center_x, top - thickness * 0.5), Vector2(right - left + thickness * 2.0, thickness))
+	_add_boundary_rect(boundary, Vector2(center_x, bottom + thickness * 0.5), Vector2(right - left + thickness * 2.0, thickness))
+	_add_boundary_rect(boundary, Vector2(left - thickness * 0.5, center_y), Vector2(thickness, bottom - top + thickness * 2.0))
+	_add_boundary_rect(boundary, Vector2(right + thickness * 0.5, center_y), Vector2(thickness, bottom - top + thickness * 2.0))
+	ground.add_child(boundary)
+
+
+func _add_boundary_rect(boundary: StaticBody2D, center: Vector2, dimensions: Vector2) -> void:
+	var rectangle := RectangleShape2D.new()
+	rectangle.size = dimensions
+	var collision := CollisionShape2D.new()
+	collision.position = center
+	collision.shape = rectangle
+	boundary.add_child(collision)
 
 func _add_exit() -> void:
 	var columns: int = maxi(0, int((size.x - 1) / 2))
