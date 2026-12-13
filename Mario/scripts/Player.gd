@@ -11,6 +11,7 @@ var star_time := 0.0
 var hurt_time := 0.0
 var animation_time := 0.0
 var walk_frames: Array[Texture2D] = []
+var run_frames: Array[Texture2D] = []
 var idle_texture: Texture2D
 var jump_texture: Texture2D
 
@@ -23,6 +24,8 @@ func _ready() -> void:
 	jump_texture = load("res://assets/hero/jump.svg")
 	for i in range(8):
 		walk_frames.append(load("res://assets/hero/walk_%d.svg" % i))
+	for i in range(6):
+		run_frames.append(load("res://assets/hero/run_%d.svg" % i))
 	$Visual/Sprite.texture = idle_texture
 
 func _physics_process(delta: float) -> void:
@@ -51,12 +54,16 @@ func _physics_process(delta: float) -> void:
 		var collision := get_slide_collision(i)
 		var enemy := collision.get_collider()
 		if enemy is Node and enemy.is_in_group("breakable_blocks"):
-			if collision.get_normal().y > 0.5 and falling_speed < 0.0:
-				enemy.break_block()
+			if collision.get_normal().y > 0.5:
+				if big and enemy.bonus_kind == "none":
+					enemy.destroy_block()
+					velocity.y = -180.0
+				else:
+					enemy.break_block()
 		if enemy is Node and enemy.is_in_group("enemies") and not enemy.dead:
 			if star_time > 0.0:
 				enemy.defeat()
-			elif collision.get_normal().y < -0.5 and falling_speed > 0.0:
+			elif collision.get_normal().y < -0.5:
 				if enemy.has_method("stomp"):
 					enemy.stomp(global_position.x)
 				else:
@@ -86,9 +93,13 @@ func _update_animation(delta: float) -> void:
 		$Visual.rotation = -0.06 if velocity.y < 0.0 else 0.06
 	elif absf(velocity.x) > 1.0:
 		animation_time += delta * absf(velocity.x) / SPEED * 12.0
-		$Visual/Sprite.texture = walk_frames[int(animation_time) % walk_frames.size()]
+		if is_running:
+			$Visual/Sprite.texture = run_frames[int(animation_time) % run_frames.size()]
+			$Visual.rotation = -0.08
+		else:
+			$Visual/Sprite.texture = walk_frames[int(animation_time) % walk_frames.size()]
+			$Visual.rotation = 0.0
 		$Visual.position.y = -absf(sin(animation_time * PI / 4.0)) * 2.0
-		$Visual.rotation = 0.0
 	else:
 		animation_time = 0.0
 		$Visual/Sprite.texture = idle_texture
@@ -119,7 +130,6 @@ func add_key(action, key_code):
 func update_power_ups(delta):
 	star_time = maxf(0.0, star_time - delta)
 	hurt_time = maxf(0.0, hurt_time - delta)
-	set_collision_mask_value(2, hurt_time <= 0.0)
 	if star_time > 0.0:
 		$Visual.modulate = Color.from_hsv(fmod(star_time * 0.8, 1.0), 0.5, 1.0)
 	else:

@@ -74,6 +74,9 @@ color = Color(0.25, 0.65, 0.2, 1)
 polygon = PackedVector2Array(1500, 680, 1525, 650, 1555, 638, 1585, 650, 1610, 680)
 color = Color(0.2, 0.6, 0.2, 1)
 
+[node name="GroundTiles" type="TileMapLayer" parent="."]
+position = Vector2(0, 40)
+
 [node name="Ground" type="StaticBody2D" parent="."]
 position = Vector2(2000, 700)
 
@@ -96,6 +99,7 @@ position = Vector2(-80, 0)
 
 [node name="Brick2" parent="Platform1" instance=ExtResource("4_block")]
 position = Vector2(-40, 0)
+bonus_kind = "mushroom"
 
 [node name="Brick3" parent="Platform1" instance=ExtResource("4_block")]
 position = Vector2(0, 0)
@@ -125,7 +129,7 @@ position = Vector2(40, 0)
 position = Vector2(80, 0)
 
 [node name="Platform3" type="Node2D" parent="."]
-position = Vector2(1000, 370)
+position = Vector2(1000, 460)
 
 [node name="Brick1" parent="Platform3" instance=ExtResource("4_block")]
 position = Vector2(-80, 0)
@@ -138,12 +142,13 @@ position = Vector2(0, 0)
 
 [node name="Brick4" parent="Platform3" instance=ExtResource("4_block")]
 position = Vector2(40, 0)
+bonus_kind = "star"
 
 [node name="Brick5" parent="Platform3" instance=ExtResource("4_block")]
 position = Vector2(80, 0)
 
 [node name="Platform4" type="Node2D" parent="."]
-position = Vector2(1350, 500)
+position = Vector2(1350, 560)
 
 [node name="Brick1" parent="Platform4" instance=ExtResource("4_block")]
 position = Vector2(-80, 0)
@@ -161,7 +166,7 @@ position = Vector2(40, 0)
 position = Vector2(80, 0)
 
 [node name="Platform5" type="Node2D" parent="."]
-position = Vector2(1650, 420)
+position = Vector2(1650, 500)
 
 [node name="Brick1" parent="Platform5" instance=ExtResource("4_block")]
 position = Vector2(-80, 0)
@@ -179,7 +184,7 @@ position = Vector2(40, 0)
 position = Vector2(80, 0)
 
 [node name="Platform6" type="Node2D" parent="."]
-position = Vector2(1950, 510)
+position = Vector2(1950, 570)
 
 [node name="Brick1" parent="Platform6" instance=ExtResource("4_block")]
 position = Vector2(-80, 0)
@@ -197,7 +202,7 @@ position = Vector2(40, 0)
 position = Vector2(80, 0)
 
 [node name="Platform7" type="Node2D" parent="."]
-position = Vector2(2300, 450)
+position = Vector2(2300, 510)
 
 [node name="Brick1" parent="Platform7" instance=ExtResource("4_block")]
 position = Vector2(-80, 0)
@@ -242,17 +247,8 @@ position = Vector2(2750, 664)
 
 [node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
 
-[node name="Mushroom" parent="." instance=ExtResource("6_bonus")]
-position = Vector2(260, 654)
-kind = "mushroom"
 
-[node name="Star" parent="." instance=ExtResource("6_bonus")]
-position = Vector2(1100, 654)
-kind = "star"
 
-[node name="Mushroom2" parent="." instance=ExtResource("6_bonus")]
-position = Vector2(2100, 654)
-kind = "mushroom"
 
 [node name="Turtle1" parent="." instance=ExtResource("7_turtle")]
 position = Vector2(950, 664)

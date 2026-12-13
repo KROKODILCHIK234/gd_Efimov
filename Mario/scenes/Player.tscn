@@ -5,13 +5,14 @@
 [ext_resource type="Texture2D" path="res://assets/hero.svg" id="2_art"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
-size = Vector2(28, 48)
+size = Vector2(28, 64)
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_player")
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_1")
 
 [node name="Visual" type="Node2D" parent="."]

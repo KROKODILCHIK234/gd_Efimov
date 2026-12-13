@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/BreakableBlock.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/brick.svg" id="2"]
 [sub_resource type="RectangleShape2D" id="Shape"]
-size = Vector2(40, 24)
+size = Vector2(40, 40)
 
 [node name="BreakableBlock" type="StaticBody2D" groups=["breakable_blocks"]]
 script = ExtResource("1")
